@@ -1,1 +1,29 @@
 
+name: Extrair ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Carregar repositorio
+        uses: actions/checkout@v4
+
+      - name: Extrair ficheiro ZIP
+        run: |
+          mkdir -p conteudo-vip
+          unzip -n "CONTEÚDO VIP"*.zip -d conteudo-vip
+
+      - name: Guardar ficheiros extraidos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add conteudo-vip/
+          git commit -m "Extrair ficheiros ZIP"
+          git push
